@@ -75,4 +75,4 @@ RUN mkdir -p /app/uploads /app/clips /app/logs /tmp
 EXPOSE 8000
 
 # Activate virtual environment and start the application
-CMD ["/bin/bash", "-c", "EMBED_CRON_WORKER=0 SUPOCLIP_SERVICE=worker .venv/bin/python -m src.workers.run_workers & exec .venv/bin/uvicorn src.main:app --host 0.0.0.0 --port 8000"]
+CMD [".venv/bin/uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
